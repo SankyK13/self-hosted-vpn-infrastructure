@@ -11,6 +11,27 @@ This setup enables secure remote access, static routing, and seamless communicat
 ---
 
 ## Architecture
+## Architecture Diagram
+
+```mermaid
+graph TD
+
+    A[Client Devices<br/>Laptop / Phone] -->|Tailscale| B[Headscale Server<br/>Oracle Cloud VM]
+
+    A -->|Secure Tunnel (WireGuard)| C[Raspberry Pi Exit Node 1]
+    A -->|Secure Tunnel (WireGuard)| D[Raspberry Pi Exit Node 2]
+
+    C --> E[OPNsense Router]
+    D --> E
+
+    E --> F[VLAN 10 - Main Network]
+    E --> G[VLAN 20 - Isolated Network]
+
+    C -->|Internet Access| H[Public Internet]
+    D -->|Internet Access| H
+
+    B -->|Auth & Coordination| C
+    B -->|Auth & Coordination| D
 
 ### Components
 
